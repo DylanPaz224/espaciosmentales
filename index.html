@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ESPACIOS MENTALES — Salud emocional para chicos</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       Variables + Themeable
+       ========================= */
+    :root{
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --text: #012a4a;
+      --muted: #345c7a;
+      --primary: #56ccf2; /* color principal */
+      --accent: #bb6bd9;  /* color secundario */
+      --glass: rgba(255,255,255,0.6);
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(2,42,74,0.12);
+    }
+
+    /* Dark theme overrides (applied by .dark on <html>) */
+    html.dark {
+      --bg: #071428;
+      --card: linear-gradient(180deg,#071a2a,#092233);
+      --text: #e6f6ff;
+      --muted: #b9d6ea;
+      --primary: #2bb8f6;
+      --accent: #9b6bcd;
+      --glass: rgba(255,255,255,0.04);
+      --shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    /* =========================
+       Reset + Base
+       ========================= */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(86,204,242,0.12), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(187,107,217,0.08), transparent),
+                  var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* =========================
+       Top header / nav
+       ========================= */
+    header{
+      max-width:1200px; margin:20px auto; padding:20px; display:flex; gap:20px; align-items:center;
+    }
+    .brand{
+      display:flex; gap:16px; align-items:center;
+      background: linear-gradient(135deg,var(--primary),var(--accent));
+      padding:10px 16px; border-radius:14px; color:white; box-shadow: var(--shadow);
+      transform: perspective(800px) translateZ(0);
+    }
+    .brand .logo{
+      width:56px; height:56px; border-radius:12px; display:grid; place-items:center; font-weight:900; font-size:24px;
+      background: rgba(255,255,255,0.12);
+      text-shadow:0 2px 8px rgba(0,0,0,0.12);
+    }
+    .brand h1{font-size:1.1rem; margin:0; letter-spacing:0.6px}
+    .brand p{margin:0; font-size:0.78rem; opacity:0.95}
+
+    nav.top{
+      margin-left:auto; display:flex; gap:10px; align-items:center;
+    }
+    nav.top button, nav.top .link{
+      background:var(--card); border:none; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;
+      box-shadow: 0 8px 20px rgba(2,42,74,0.06);
+      transition: transform .18s ease, box-shadow .18s;
+      color:var(--muted);
+    }
+    nav.top button:hover, nav.top .link:hover{ transform: translateY(-4px); box-shadow: 0 18px 30px rgba(2,42,74,0.12) }
+
+    /* Toggle switch */
+    .toggle {
+      display:flex; gap:8px; align-items:center; padding:6px; background:var(--glass); border-radius:999px;
+    }
+    .icon-btn{
+      width:40px; height:40px; display:grid; place-items:center; border-radius:10px; background:var(--card); cursor:pointer;
+      box-shadow: 0 6px 18px rgba(2,42,74,0.06);
+    }
+
+    /* =========================
+       Main layout
+       ========================= */
+    .wrap{max-width:1200px; margin:12px auto; padding:18px; display:grid; grid-template-columns: 1fr 360px; gap:22px;}
+    /* mobile fallback */
+    @media (max-width:980px){ .wrap{grid-template-columns: 1fr; padding:12px} nav.top{display:none} }
+
+    /* =========================
+       Hero / Intro card
+       ========================= */
+    .hero{
+      background: var(--card); border-radius: var(--radius); padding:26px; box-shadow: var(--shadow);
+      display:flex; gap:18px; align-items:center; transform-style:preserve-3d;
+    }
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 6px 0; font-size:1.6rem; letter-spacing:0.2px}
+    .hero p{margin:0 0 12px 0; color:var(--muted)}
+    .hero .cta{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(90deg,var(--primary), var(--accent));
+      color:white; padding:10px 16px; border-radius:12px; font-weight:700; border:none; cursor:pointer;
+      box-shadow: 0 10px 30px rgba(86,204,242,0.12);
+    }
+    .btn.alt{background:transparent; color:var(--text); border:2px solid rgba(2,42,74,0.06)}
+
+    .hero .right{
+      width:220px; height:160px; border-radius:14px; display:grid; place-items:center;
+      background: linear-gradient(120deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+      transform: translateZ(40px) rotateX(6deg);
+      box-shadow: 0 24px 60px rgba(2,42,74,0.08);
+    }
+    .hero .avatar{
+      font-size:48px; filter:drop-shadow(0 12px 30px rgba(0,0,0,0.12))
+    }
+
+    /* =========================
+       Small cards (right column)
+       ========================= */
+    .side{
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .card{ background:var(--card); padding:16px; border-radius:14px; box-shadow:var(--shadow) }
+    .card h3{margin:0 0 8px 0}
+    .palette{display:flex; gap:8px; align-items:center}
+    .swatch{width:36px; height:36px; border-radius:8px; border:2px solid rgba(255,255,255,0.35)}
+
+    /* =========================
+       Sections (full width area)
+       ========================= */
+    .sections{grid-column:1 / -1; display:grid; gap:18px; margin-top:6px}
+    section.panel{
+      background:var(--card); border-radius:16px; padding:20px; box-shadow:var(--shadow); transform:translateZ(0);
+    }
+    section.panel h2{margin-top:0}
+    .flex{display:flex; gap:12px; align-items:center}
+    .grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+
+    /* =========================
+       Gameroom tabs + game area
+       ========================= */
+    .tabs{display:flex; gap:8px; padding:8px; background:var(--glass); border-radius:12px; margin-bottom:12px}
+    .tab{padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; color:var(--muted)}
+    .tab.active{background:linear-gradient(90deg,var(--primary),var(--accent)); color:white; box-shadow:0 8px 18px rgba(0,0,0,0.12)}
+
+    /* Game area */
+    .game-area{height:360px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent); position:relative; overflow:hidden; border:2px dashed rgba(2,42,74,0.06)}
+    .floating{
+      position:absolute; font-size:2.1rem; width:48px; height:48px; display:grid; place-items:center; cursor:pointer;
+      user-select:none; transition: transform .14s ease;
+      text-shadow: 0 6px 18px rgba(2,42,74,0.12);
+    }
+
+    /* bubbles */
+    .bubble{width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:1.2rem; cursor:pointer;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.4)); box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      transition: transform .16s, opacity .28s;}
+    .bubble.pop{transform:scale(0); opacity:0}
+
+    /* memory cards */
+    .board{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:10px}
+    .card-m{background:linear-gradient(180deg,#fff,#f1f8ff); border-radius:10px; height:80px; display:grid; place-items:center; font-size:1.4rem; cursor:pointer; box-shadow:0 8px 18px rgba(2,42,74,0.06)}
+    .card-m.flipped{background:linear-gradient(180deg,#fff7ec,#fff); transform:rotateY(0deg); color:inherit}
+
+    /* final touches */
+    input[type="color"]{border:none; height:36px; width:48px; padding:4px; border-radius:8px; cursor:pointer}
+    label.small{font-size:0.9rem; color:var(--muted)}
+
+    /* responsive tweaks */
+    @media (max-width:680px){
+      .hero{flex-direction:column; align-items:flex-start}
+      .hero .right{width:100%; height:110px}
+      .wrap{grid-template-columns:1fr}
+      .side{order:2}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="brand" aria-hidden="true">
+      <div class="logo">EM</div>
+      <div>
+        <h1>ESPACIOS MENTALES</h1>
+        <p>Un lugar seguro y divertido para tu mente</p>
+      </div>
+    </div>
+
+    <nav class="top" role="navigation" aria-label="navegación principal">
+      <button class="link" onclick="scrollToId('home')">Inicio</button>
+      <button class="link" onclick="scrollToId('tips')">Consejos</button>
+      <button class="link" onclick="scrollToId('resources')">Recursos</button>
+      <button class="link" onclick="scrollToId('games')">Juegos</button>
+      <button class="link" onclick="scrollToId('contact')">Contacto</button>
+      <div style="width:10px"></div>
+
+      <!-- Theme controls -->
+      <div class="toggle" title="Tema y personalización">
+        <div class="icon-btn" id="themeBtn" aria-label="Cambiar tema (claro / oscuro)">🌙</div>
+        <div style="display:flex; gap:8px; align-items:center; padding-left:8px">
+          <label class="small" for="primaryColor">Primario</label>
+          <input id="primaryColor" type="color" value="#56ccf2" title="Color primario">
+          <label class="small" for="accentColor">Accent</label>
+          <input id="accentColor" type="color" value="#bb6bd9" title="Color secundario">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE LAYOUT -->
+  <main class="wrap">
+    <!-- left column -->
+    <div>
+      <!-- HERO -->
+      <div class="hero panel" id="home">
+        <div class="left">
+          <h2>Hola 👋 Bienvenido a ESPACIOS MENTALES</h2>
+          <p>Un sitio pensado para chicos y adolescentes con actividades, consejos y juegos para mejorar el ánimo, practicar la calma y pedir ayuda cuando haga falta.</p>
+
+          <div class="cta">
+            <button class="btn" onclick="scrollToId('games')">Ir a Juegos 🎮</button>
+            <button class="btn alt" onclick="scrollToId('contact')">Contacto 💌</button>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="avatar">😄</div>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <section class="panel" id="tips">
+        <h2>Consejos para sentirte mejor</h2>
+        <div class="grid-3">
+          <div style="padding:12px; border-radius:12px; background:linear-gradient(180deg,rgba(86,204,242,0.08),transparent)">
+            <h3>Habla</h3>
+            <p style="color:var(--muted)">Contarle a alguien de confianza lo que sentís alivia mucho.</p>
+          </div>
+          <div style="padding:12px; border-radius:12px; background:linear-gradient(180deg,rgba(187,107,217,0.06),transparent)">
+            <h3>Muévete</h3>
+            <p style="color:var(--muted)">Salir a caminar, jugar o estirarte cambia tu ánimo.</p>
+          </div>
+          <div style="padding:12px; border-radius:12px; background:linear-gradient(180deg,rgba(111,207,151,0.06),transparent)">
+            <h3>Crear</h3>
+            <p style="color:var(--muted)">Dibujar, cantar o escribir te ayuda a liberar emociones.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="panel" id="resources">
+        <h2>Recursos útiles</h2>
+        <ul>
+          <li><a href="https://www.unicef.org/es/salud-mental" target="_blank" rel="noopener">UNICEF - Salud Mental</a></li>
+          <li><a href="https://www.paho.org/es/salud-mental" target="_blank" rel="noopener">OPS - Salud Mental</a></li>
+          <li>Si estás en riesgo o muy angustiado/a, buscá ayuda de un adulto o servicios de emergencia de tu país.</li>
+        </ul>
+      </section>
+
+      <!-- GAMES -->
+      <section class="panel" id="games">
+        <h2>Gameroom 🎮</h2>
+
+        <div class="tabs" role="tablist" aria-label="Seleccionar juego">
+          <div class="tab active" data-tab="emoji" onclick="openTab('emoji', this)">Emoji Atrapa</div>
+          <div class="tab" data-tab="burbujas" onclick="openTab('burbujas', this)">Burbujas</div>
+          <div class="tab" data-tab="memoria" onclick="openTab('memoria', this)">Memoria</div>
+        </div>
+
+        <div id="tab-emoji" class="panel" style="padding:14px">
+          <p><strong>Instrucciones:</strong> Haz clic en las caritas que aparecen para sumar puntos. ¡Intenta atrapar la mayor cantidad en 30s!</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px">
+            <button class="btn" onclick="startEmojiGame()">Iniciar 30s</button>
+            <button class="btn alt" onclick="stopEmojiGame()">Detener</button>
+            <div style="margin-left:auto; font-weight:800">Puntos: <span id="emojiScore">0</span></div>
+          </div>
+          <div id="emojiArea" class="game-area" aria-live="polite"></div>
+        </div>
+
+        <div id="tab-burbujas" class="panel" style="display:none; padding:14px">
+          <p><strong>Instrucciones:</strong> Haz clic en las burbujas para reventarlas. Relax total ✨.</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px">
+            <button class="btn" onclick="populateBubbles()">Generar burbujas</button>
+            <button class="btn alt" onclick="clearBubbles()">Limpiar</button>
+            <div style="margin-left:auto; font-weight:800">Reventadas: <span id="bubbleCount">0</span></div>
+          </div>
+          <div id="bubblesArea" class="game-area"></div>
+        </div>
+
+        <div id="tab-memoria" class="panel" style="display:none; padding:14px">
+          <p><strong>Instrucciones:</strong> Encuentra las parejas. Intenta mejorar tu tiempo 😊</p>
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px">
+            <button class="btn" onclick="startMemory()">Reiniciar</button>
+            <div style="margin-left:auto; font-weight:800">Intentos: <span id="memTries">0</span></div>
+          </div>
+          <div id="memBoard" class="board"></div>
+        </div>
+
+      </section>
+
+      <!-- CONTACT -->
+      <section class="panel" id="contact">
+        <h2>Contacto</h2>
+        <p>Si querés compartir algo o necesitás ayuda: hablá con un adulto de confianza o escribinos (este formulario es demo local).</p>
+        <form onsubmit="event.preventDefault(); alert('Gracias! (demo)');">
+          <div style="display:flex; gap:8px; flex-direction:column; max-width:560px">
+            <input type="text" name="name" placeholder="Tu nombre" required style="padding:10px; border-radius:10px; border:1px solid rgba(0,0,0,0.06)">
+            <textarea name="msg" placeholder="Tu mensaje..." rows="5" style="padding:10px; border-radius:10px; border:1px solid rgba(0,0,0,0.06)"></textarea>
+            <div style="display:flex; gap:8px"><button class="btn" type="submit">Enviar</button><button class="btn alt" type="reset">Limpiar</button></div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- right column -->
+    <aside class="side">
+      <div class="card">
+        <h3>Personalizar tema</h3>
+        <div style="display:flex; gap:8px; align-items:center; margin-top:8px">
+          <label class="small">Color primario</label>
+          <input id="pColor" type="color" value="#56ccf2">
+          <label class="small">Color secundario</label>
+          <input id="aColor" type="color" value="#bb6bd9">
+        </div>
+        <p class="small" style="margin-top:10px; color:var(--muted)">Los colores y el modo (claro/oscuro) se guardan en tu navegador.</p>
+      </div>
+
+      <div class="card">
+        <h3>Estado de ánimo</h3>
+        <p class="small">Elegí cómo te sentís y recibí un mensajito:</p>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <button class="icon-btn" onclick="showMood('great')">😊</button>
+          <button class="icon-btn" onclick="showMood('ok')">😐</button>
+          <button class="icon-btn" onclick="showMood('sad')">😔</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Consejo rápido</h3>
+        <p class="small">Si estás muy triste, hablá con un adulto ahora. Estar bien lleva tiempo y pedir ayuda es fuerte y valiente 💪</p>
+      </div>
+
+      <div class="card">
+        <h3>Atajos</h3>
+        <div style="display:flex; gap:8px; flex-direction:column">
+          <button class="link" onclick="scrollToId('games')">🎮 Ir a Juegos</button>
+          <button class="link" onclick="scrollToId('tips')">🌱 Ver Consejos</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="position:fixed; left:0; right:0; bottom:0; padding:10px 18px; display:flex; justify-content:center; gap:12px; background:linear-gradient(90deg,var(--primary),var(--accent)); color:white; box-shadow:0 -8px 25px rgba(0,0,0,0.08)">
+    <div style="font-weight:800">ESPACIOS MENTALES</div>
+    <div style="opacity:0.85">— un espacio para tu bienestar</div>
+  </footer>
+
+  <!-- =========================
+       JavaScript — interactividad
+       ========================= -->
+  <script>
+    /* -------------------------
+       Utils
+    ------------------------- */
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => document.querySelectorAll(sel);
+
+    function scrollToId(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    /* -------------------------
+       Theme (light/dark) + color customizer
+    ------------------------- */
+    const themeBtn = document.getElementById('themeBtn');
+    const primaryPicker = document.getElementById('primaryColor') || document.getElementById('pColor');
+    const accentPicker = document.getElementById('accentColor') || document.getElementById('aColor');
+
+    // Apply colors to :root
+    function applyColors(primary, accent){
+      document.documentElement.style.setProperty('--primary', primary);
+      document.documentElement.style.setProperty('--accent', accent);
+      // update btn shadows etc.
+    }
+
+    // Save & load theme
+    function savePrefs(){ 
+      localStorage.setItem('espacios_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      localStorage.setItem('espacios_primary', primaryPicker.value);
+      localStorage.setItem('espacios_accent', accentPicker.value);
+    }
+    function loadPrefs(){
+      const t = localStorage.getItem('espacios_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(t === 'dark') document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');
+      const p = localStorage.getItem('espacios_primary') || primaryPicker.value;
+      const a = localStorage.getItem('espacios_accent') || accentPicker.value;
+      primaryPicker.value = p; accentPicker.value = a;
+      applyColors(p,a);
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    // Toggle theme
+    themeBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+      savePrefs();
+    });
+
+    // color pickers
+    primaryPicker.addEventListener('input', (e)=>{
+      applyColors(e.target.value, accentPicker.value);
+      savePrefs();
+    });
+    accentPicker.addEventListener('input', (e)=>{
+      applyColors(primaryPicker.value, e.target.value);
+      savePrefs();
+    });
+
+    loadPrefs();
+
+    /* -------------------------
+       Mood quick messages
+    ------------------------- */
+    function showMood(state){
+      let message = '';
+      if(state==='great') message = "¡Qué bueno! Compartir tu alegría contagia a otros 😊";
+      if(state==='ok') message = "Está perfecto: algunos días son tranquilos. Cuidate con pequeñas cosas 💙";
+      if(state==='sad') message = "No estás solo/a. Contále a alguien de confianza o buscá ayuda si lo necesitás 💌";
+      alert(message);
+    }
+
+    /* -------------------------
+       Tabs (games)
+    ------------------------- */
+    function openTab(name, el){
+      $$('.tab').forEach(t => t.classList.remove('active'));
+      $$('.tab').forEach(t => t.removeAttribute('aria-selected'));
+      if(el) el.classList.add('active');
+      $$('#tab-emoji, #tab-burbujas, #tab-memoria').forEach(x=>x.style.display='none');
+      document.getElementById('tab-' + name).style.display = 'block';
+      // stop other games
+      stopEmojiGame();
+      clearBubbles();
+    }
+
+    // initialize default tab
+    document.addEventListener('DOMContentLoaded', ()=> openTab('emoji', document.querySelector('.tab')) );
+
+    /* =========================
+       GAME 1: Emoji atrapado (30s)
+       ========================= */
+    let emojiInterval = null;
+    let emojiScore = 0;
+    let emojiTimer = null;
+
+    function startEmojiGame(durationSec = 30){
+      stopEmojiGame();
+      emojiScore = 0;
+      $('#emojiScore').textContent = '0';
+      const area = $('#emojiArea');
+      area.innerHTML = '';
+      const start = Date.now();
+      const endTime = start + durationSec*1000;
+
+      emojiInterval = setInterval(()=> {
+        if(Date.now() > endTime) {
+          stopEmojiGame();
+          alert('Tiempo terminado! Tu puntaje: ' + emojiScore);
+          return;
+        }
+        spawnEmoji();
+      }, 700); // nueva cada 700ms
+    }
+
+    function stopEmojiGame(){
+      clearInterval(emojiInterval); emojiInterval = null;
+      clearTimeout(emojiTimer);
+    }
+
+    function spawnEmoji(){
+      const area = $('#emojiArea');
+      const size = Math.max(40, Math.min(80, Math.random()*70));
+      const e = document.createElement('div');
+      e.className = 'floating';
+      e.style.width = size+'px';
+      e.style.height = size+'px';
+      e.style.fontSize = (size*0.8)+'px';
+      e.innerText = ['😄','😊','😁','🙂'][Math.floor(Math.random()*4)];
+      // random position inside area
+      const rect = area.getBoundingClientRect();
+      const x = Math.random() * (rect.width - size);
+      const y = Math.random() * (rect.height - size);
+      e.style.left = x+'px'; e.style.top = y+'px';
+      // slight bobbing
+      e.animate([{transform:'translateY(0px)'},{transform:'translateY(-8px)'},{transform:'translateY(0px)'}], {duration:2000 + Math.random()*1500, iterations:Infinity});
+      e.onclick = function(ev){
+        emojiScore++; $('#emojiScore').textContent = emojiScore;
+        // explosion effect
+        e.animate([{transform:'scale(1)'}, {transform:'scale(1.6)'}, {opacity:0}], {duration:280, easing:'ease-out'}).onfinish = ()=> e.remove();
+      };
+      area.appendChild(e);
+      // auto remove after 2s
+      setTimeout(()=> { if(e.parentNode) e.remove(); }, 2000);
+    }
+
+    /* =========================
+       GAME 2: Burbujas anti-estrés
+       ========================= */
+    let bubbleCount = 0;
+    function populateBubbles(n=20){
+      const area = $('#bubblesArea');
+      area.innerHTML = '';
+      bubbleCount = 0; $('#bubbleCount').textContent = bubbleCount;
+      for(let i=0;i<n;i++){
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        b.innerHTML = ['💭','✨','🌟','💫','🕊️'][Math.floor(Math.random()*5)];
+        // random pos
+        const rect = area.getBoundingClientRect();
+        const size = 48 + Math.random()*28;
+        b.style.width = size+'px'; b.style.height = size+'px'; b.style.fontSize = (size*0.5)+'px';
+        const x = Math.random() * (area.clientWidth - size);
+        const y = Math.random() * (area.clientHeight - size);
+        b.style.left = x+'px'; b.style.top = y+'px'; b.style.position='absolute';
+        // float animation
+        const dur = 4000 + Math.random()*6000;
+        b.animate([{transform:'translateY(0)'},{transform:'translateY(-20px)'},{transform:'translateY(0)'}], {duration:dur, iterations:Infinity, direction:'alternate'});
+        b.addEventListener('click', () => {
+          b.classList.add('pop');
+          bubbleCount++; $('#bubbleCount').textContent = bubbleCount;
+          b.animate([{transform:'scale(1)'},{transform:'scale(0.2)', opacity:0}],{duration:280}).onfinish = ()=> b.remove();
+        });
+        area.appendChild(b);
+      }
+    }
+    function clearBubbles(){
+      const area = $('#bubblesArea');
+      area.innerHTML = '';
+      bubbleCount = 0; $('#bubbleCount').textContent = bubbleCount;
+    }
+
+    /* =========================
+       GAME 3: Memoria (pairs)
+       ========================= */
+    let memEmojis = ["😄","😊","🌈","🐶","⭐","🍎","💙","🦋"];
+    let memBoard = $('#memBoard');
+    let memFirst = null, memSecond = null;
+    let memTries = 0;
+    function startMemory(){
+      memBoard.innerHTML = '';
+      memFirst = null; memSecond = null; memTries = 0; $('#memTries').textContent = memTries;
+      // duplicate and shuffle
+      let deck = memEmojis.concat(memEmojis).sort(()=> Math.random()-0.5);
+      deck.forEach((emoji, idx) => {
+        const c = document.createElement('div');
+        c.className = 'card-m';
+        c.dataset.val = emoji;
+        c.innerHTML = '<div style="opacity:0">?</div>'; // face-down
+        c.addEventListener('click', ()=> flipMem(c));
+        memBoard.appendChild(c);
+      });
+    }
+
+    function flipMem(card){
+      if(card.classList.contains('flipped')) return;
+      if(memSecond) return; // waiting to flip back
+      card.classList.add('flipped');
+      card.innerHTML = card.dataset.val;
+      if(!memFirst) {
+        memFirst = card; return;
+      }
+      memSecond = card;
+      memTries++; $('#memTries').textContent = memTries;
+      if(memFirst.dataset.val === memSecond.dataset.val){
+        // match
+        memFirst.style.visibility = 'hidden';
+        memSecond.style.visibility = 'hidden';
+        memFirst = memSecond = null;
+      } else {
+        // no match -> flip back after short delay
+        setTimeout(()=>{
+          memFirst.classList.remove('flipped'); memSecond.classList.remove('flipped');
+          memFirst.innerHTML = '<div style="opacity:0">?</div>'; memSecond.innerHTML = '<div style="opacity:0">?</div>';
+          memFirst = memSecond = null;
+        }, 800);
+      }
+    }
+
+    /* =========================
+       Init small helpers
+       ========================= */
+    // Wire color pickers (in aside + top)
+    const pColor = document.getElementById('pColor') || document.getElementById('primaryColor') || primaryPicker;
+    const aColor = document.getElementById('aColor') || document.getElementById('accentColor') || accentPicker;
+
+    if(pColor && aColor){
+      pColor.addEventListener('input', ()=> {
+        document.documentElement.style.setProperty('--primary', pColor.value);
+        savePrefs();
+      });
+      aColor.addEventListener('input', ()=> {
+        document.documentElement.style.setProperty('--accent', aColor.value);
+        savePrefs();
+      });
+    }
+
+    // finally start default memory
+    startMemory();
+
+    // restore color from localStorage (if found)
+    (function restoreColors(){
+      const p = localStorage.getItem('espacios_primary');
+      const a = localStorage.getItem('espacios_accent');
+      if(p && a){
+        if(pColor) pColor.value = p;
+        if(aColor) aColor.value = a;
+        applyColors(p,a);
+      }
+    })();
+
+    // small accessibility: focus outline for keyboard users
+    document.body.addEventListener('keyup', e => {
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+    // applyColors helper reused
+    function applyColors(primary, accent){
+      document.documentElement.style.setProperty('--primary', primary);
+      document.documentElement.style.setProperty('--accent', accent);
+    }
+
+  </script>
+</body>
+</html>
